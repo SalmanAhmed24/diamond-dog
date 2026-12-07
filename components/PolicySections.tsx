@@ -1,5 +1,4 @@
-import type { ReactNode } from 'react'
-
+import { Inline as BaseInline } from './Inline'
 import { Reveal } from './Reveal'
 import styles from './PolicySections.module.css'
 
@@ -21,33 +20,7 @@ export type PolicySection = {
   body: string | PolicyBlock[]
 }
 
-/** `**bold**` or `[text](href)`, matched in one pass so either can appear. */
-const INLINE = /\*\*(.+?)\*\*|\[(.+?)\]\(([^)]+)\)/g
-
-function Inline({ text }: { text: string }) {
-  const nodes: ReactNode[] = []
-  let cursor = 0
-
-  for (const match of text.matchAll(INLINE)) {
-    const at = match.index ?? 0
-    if (at > cursor) nodes.push(text.slice(cursor, at))
-
-    if (match[1] !== undefined) {
-      nodes.push(<strong key={at}>{match[1]}</strong>)
-    } else {
-      nodes.push(
-        <a key={at} className={styles.link} href={match[3]}>
-          {match[2]}
-        </a>,
-      )
-    }
-
-    cursor = at + match[0].length
-  }
-
-  if (cursor < text.length) nodes.push(text.slice(cursor))
-  return <>{nodes}</>
-}
+const Inline = ({ text }: { text: string }) => <BaseInline text={text} linkClassName={styles.link} />
 
 function Block({ block }: { block: PolicyBlock }) {
   if (typeof block === 'string') {

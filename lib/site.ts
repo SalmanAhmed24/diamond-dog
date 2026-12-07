@@ -129,6 +129,7 @@ export const primaryNav = [
   { label: 'Wellness', href: '/wellness' },
   { label: 'Glow Up Gallery', href: '/glow-up-gallery' },
   { label: 'About', href: '/about' },
+  { label: 'Blog', href: '/blog' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
 ]
@@ -1773,6 +1774,7 @@ export const footerColumns = [
       { label: 'Anxious & Senior Dogs', href: '/anxious-and-senior-dogs' },
       { label: 'About', href: '/about' },
       { label: 'Glow Up Gallery', href: '/glow-up-gallery' },
+      { label: 'Blog', href: '/blog' },
     ],
   },
   {

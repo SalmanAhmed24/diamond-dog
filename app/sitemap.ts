@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 import { SITE_URL } from '@/lib/site'
+import { postHref, publishedPosts } from '@/lib/blog'
 
 /**
  * Every indexable page, with the date its main content last changed.
@@ -37,6 +38,10 @@ const pages: { path: string; lastModified: string }[] = [
   { path: '/anxious-and-senior-dogs', lastModified: '2026-11-24' },
   { path: '/vaccine-requirements', lastModified: '2026-11-24' },
   { path: '/service-agreement', lastModified: '2026-11-24' },
+  { path: '/blog', lastModified: '2026-12-07' },
+  // Published articles come from lib/blog.ts, so a new post is listed as soon
+  // as it is published. Bump `updated` on a post when its text changes.
+  ...publishedPosts.map((post) => ({ path: postHref(post), lastModified: post.updated ?? post.date.iso })),
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

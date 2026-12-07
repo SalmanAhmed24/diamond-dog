@@ -42,19 +42,18 @@ const sitemap = await get('/sitemap.xml')
 const urls = [...sitemap.html.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 check(sitemap.status === 200 && urls.length > 0, `sitemap.xml returns 200 with ${urls.length} URLs`)
 
-let blogLinks = 0
 for (const url of urls) {
   const path = url.slice(SITE.length) || '/'
   const page = await get(path)
   const canonical = page.html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
   const robots = page.html.match(/<meta name="robots" content="([^"]+)"/)?.[1] ?? 'index, follow'
-  blogLinks += hrefs(page.html).filter((h) => h === '/blog' || h.startsWith('/blog/') || h.startsWith('/blog?')).length
   check(
     page.status === 200 && canonical === url && !/noindex|nofollow/.test(robots),
     `${path.padEnd(34)} ${page.status}  canonical=${canonical ?? '(none)'}  robots=${robots}`,
   )
 }
-check(blogLinks === 0, `No <a href="/blog"> on any sitemap page (found ${blogLinks})`)
+check(urls.includes(`${SITE}/blog`), 'The blog (/blog) is in the sitemap')
+check(hrefs(header).includes('/blog'), 'Nav contains <a href="/blog">')
 
 const fullGroom = await get('/services/full-groom')
 const text = noScripts(fullGroom.html).replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, ' ')

@@ -16,6 +16,11 @@ export function SiteHeader() {
   const [openSubmenu, setOpenSubmenu] = useState<string | null>(null)
 
   const pathname = usePathname()
+  // A section is current on its own page and on everything under it, so
+  // "Blog" stays highlighted while reading an article.
+  // ('page' on the page itself, 'true' on a parent section).
+  const currentState = (href: string) =>
+    pathname === href ? 'page' : href !== '/' && pathname.startsWith(`${href}/`) ? 'true' : undefined
   const reduce = useReducedMotion()
   const sentinelRef = useRef<HTMLDivElement | null>(null)
   const toggleRef = useRef<HTMLButtonElement | null>(null)
@@ -110,7 +115,7 @@ export function SiteHeader() {
                       <Link
                         href={item.href}
                         className={styles.navLink}
-                        aria-current={pathname === item.href ? 'page' : undefined}
+                        aria-current={currentState(item.href)}
                       >
                         {item.label}
                       </Link>
@@ -137,7 +142,7 @@ export function SiteHeader() {
                       <Link
                         href={item.href}
                         className={`${styles.navLink} ${styles.navLinkSplit}`}
-                        aria-current={pathname === item.href ? 'page' : undefined}
+                        aria-current={currentState(item.href)}
                         onClick={() => setOpenSubmenu(null)}
                       >
                         {item.label}
@@ -212,7 +217,7 @@ export function SiteHeader() {
                       <Link
                         href={item.href}
                         className={styles.drawerLink}
-                        aria-current={pathname === item.href ? 'page' : undefined}
+                        aria-current={currentState(item.href)}
                         onClick={closeDrawer}
                       >
                         {item.label}
