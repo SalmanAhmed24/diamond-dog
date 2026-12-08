@@ -23,11 +23,11 @@ import { postHref, publishedPosts } from '@/lib/blog'
 const pages: { path: string; lastModified: string }[] = [
   { path: '/', lastModified: '2026-11-24' },
   { path: '/services', lastModified: '2026-11-24' },
-  { path: '/services/de-shedding-treatment', lastModified: '2026-11-24' },
+  { path: '/services/de-shedding-treatment', lastModified: '2026-12-08' },
   { path: '/services/full-groom', lastModified: '2026-11-24' },
   { path: '/services/bath', lastModified: '2026-11-24' },
   { path: '/services/sanitary-groom', lastModified: '2026-10-18' },
-  { path: '/services/cat-grooming', lastModified: '2026-11-24' },
+  { path: '/services/cat-grooming', lastModified: '2026-12-08' },
   { path: '/services/add-ons', lastModified: '2026-10-07' },
   { path: '/book', lastModified: '2026-10-07' },
   { path: '/about', lastModified: '2026-11-24' },

@@ -1426,7 +1426,8 @@ export const catGroomingPage = {
         columns: ['Service', 'Time', 'Price'],
         rows: [
           ['Cat shave', '20 min', '$80 onsite'],
-          ['Cat Sanitary / Spot Shave', '10 min', '$35 onsite'],
+          ['Cat Bath', '', '$45 onsite'],
+          ['Cat Sanitary / Spot Shave', '10 min', '$55 onsite'],
           ['Nail Trim (Cat)', '', '$28 add'],
           ['Brush Out', '10 min', '$20 add'],
         ],
@@ -1509,7 +1510,7 @@ export const deSheddingPage = {
           ['Medium, 26-45', '$60', '$85'],
           ['Large, 46-85', '$85', '$100'],
           ['X-Large, 86-101', '$100', '$150'],
-          ['Giant / XXL, 101+', '$120', '$260'],
+          ['Giant / XXL, 101+', '$120', '$200'],
         ],
         footnote:
           'SC = short coat (under 1\u2033 fur). LC = long or double coat, and includes ear trim and paw-pad trim.',
